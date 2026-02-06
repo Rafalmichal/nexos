@@ -1,0 +1,55 @@
+TASK 3: Security Review - User API
+API: https://app.swaggerhub.com/apis-docs/nord-s/User-API/1.0.0
+
+
+IDENTIFIED SECURITY RISKS:
+
+1. PATH DISCLOSURE (Internal Path Exposure)
+   Endpoint: GET /user/{id}/item
+   
+   Observation:
+   - Response contains field: "content_path": "vault/sjda123/files/dsjlfkj123/file"
+   - This reveals internal server folder structure
+   
+   Risk:
+   - Attacker learns server architecture (vault/ directory)
+   - This information can be used for directory traversal attacks
+   - Internal paths should never be exposed to end users
+   
+   Recommendation:
+   - Return secure identifiers instead of file paths
+   - Use opaque IDs that don't reveal internal structure
+
+
+2. IDOR (Insecure Direct Object Reference)
+   Endpoint: GET /user/{id}/item
+   
+   Observation:
+   - URL contains item ID: /user/adb9be68-7cf9-4ab3-9c23-b1e349464c98/item
+   - Security relies entirely on knowing the ID
+   
+   Risk:
+   - If system doesn't verify "Does this token belong to the owner of this ID?"
+   - Attacker can change ID to another user's ID and access their files
+   - Classic IDOR vulnerability
+   
+   Recommendation:
+   - Server must validate that authenticated user owns the requested resource
+   - Token validation alone is not sufficient
+
+
+3. ID ENUMERATION via /user/items
+   Endpoint: GET /user/items
+   
+   Observation:
+   - Returns list of item IDs: {"items": ["9be651eb...", "adb9be68..."]}
+   - Does not expose sensitive data (no file names, paths, or sizes)
+   
+   Risk:
+   - Provides "ammunition" for IDOR attacks
+   - Attacker sees list of valid IDs
+   - Can use these IDs in vulnerable endpoint from point 2
+   
+   Note:
+   - This endpoint is safer than /user/{id}/item
+   - But combined with IDOR vulnerability, it becomes a risk

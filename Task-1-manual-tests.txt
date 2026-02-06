@@ -1,0 +1,127 @@
+TASK 1: Manual Test Cases for NordVPN Pricing Page
+URL: https://nordvpn.com/pricing/
+
+PRIORITY RANKING:
+- Critical: Blocks purchase = lost revenue
+- High: Core functionality users expect
+- Medium: Important for user experience
+- Low: Nice-to-have quality checks
+
+
+TC-01 — Main purchase CTA redirects to checkout
+Priority: Critical
+Type: Functional
+
+Steps:
+  1. Open https://nordvpn.com/pricing/
+  2. Click any "Get [Plan]" button
+Expected:
+  - User is redirected to checkout page
+  - No error page appears
+
+
+TC-02 — Plan cards display price and CTA
+Priority: High
+Type: UI
+
+Steps:
+  1. Open pricing page
+Expected:
+  - Each plan card shows: name, price, purchase button
+  - Plans visible: Basic, Plus, Complete, Ultra
+
+
+TC-03 — Price changes when subscription period is changed
+Priority: High
+Type: Functional
+
+Steps:
+  1. Open pricing page
+  2. Change period selector (2-year → Monthly)
+Expected:
+  - Prices update after change
+  - Monthly price is higher than 2-year
+
+
+TC-04 — Subscription and billing information visible
+Priority: High
+Type: Compliance / UI
+
+Steps:
+  1. Scroll below plan cards
+Expected:
+  - Billing/subscription info section is visible
+  - Links to legal documents work
+
+
+TC-05 — "30-day money-back guarantee" text visible
+Priority: Medium
+Type: UI
+
+Steps:
+  1. Open pricing page
+Expected:
+  - Guarantee text is visible near plans
+
+
+TC-06 — FAQ section expands and collapses
+Priority: Medium
+Type: Functional
+
+Steps:
+  1. Scroll to FAQ section
+  2. Click a question
+  3. Click it again
+Expected:
+  - Answer expands on first click
+  - Collapses on second click
+
+
+TC-07 — Plan comparison table displays correctly
+Priority: Medium
+Type: UI
+
+Steps:
+  1. Scroll to "Compare plans" section
+Expected:
+  - Table shows features for all plans
+  - Checkmarks indicate feature availability
+
+
+TC-08 — Page responsive on mobile viewport
+Priority: Medium
+Type: Responsiveness
+
+Steps:
+  1. Open page in mobile viewport (375×667)
+Expected:
+  - Plan cards visible and clickable
+  - No horizontal scroll
+
+
+TC-09 — Links to legal pages work
+Priority: Medium
+Type: Functional
+
+Steps:
+  1. Click Terms, Privacy links in footer
+Expected:
+  - Each link opens correct page
+  - No 404 error
+
+
+TC-10 — HTTPS enforced
+Priority: Low
+Type: Security
+
+Steps:
+  1. Open http://nordvpn.com/pricing/ (without S)
+Expected:
+  - Redirect to HTTPS automatically
+
+
+REFLECTIONS:
+What would help create better tests:
+- Business requirements (which plan has sales priority?)
+- Analytics data on user devices/browsers
+- Acceptance criteria for page load time
